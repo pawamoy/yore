@@ -60,7 +60,7 @@ _logger = logging.getLogger(__name__)
 @dataclass(frozen=True)
 class _FromConfig(cappa.ValueFrom):
     def __init__(self, field: Unset | property, /) -> None:
-        attr_name = field.fget.__name__ if isinstance(field, property) else field.name  # ty:ignore[unresolved-attribute]
+        attr_name = field.fget.__name__ if isinstance(field, property) else field.name  # ty:ignore[missing-attribute]
         super().__init__(self._from_config, attr_name=attr_name)
 
     @staticmethod
@@ -72,7 +72,7 @@ class _FromConfig(cappa.ValueFrom):
 
 def _parse_timedelta(value: str) -> timedelta:
     """Parse a timedelta from a string."""
-    number, unit = re.match(r" *(\d+) *([a-z])[a-z]* *", value).groups()  # ty:ignore[unresolved-attribute]
+    number, unit = re.match(r" *(\d+) *([a-z])[a-z]* *", value).groups()  # ty:ignore[missing-union-attribute]
     multiplier = {"d": 1, "w": 7, "m": 31, "y": 365}[unit]
     return timedelta(days=int(number) * multiplier)
 
@@ -116,7 +116,7 @@ class _ServiceOptions:
         return {service: url for service, url in values.items() if url is not None}
 
 
-@cappa.command(  # ty:ignore[call-non-callable]
+@cappa.command(  # ty:ignore[not-callable]
     name="check",
     help="Check Yore comments.",
     description=cleandoc(
@@ -196,7 +196,7 @@ class CommandCheck(_ServiceOptions):
         return 0 if ok else 1
 
 
-@cappa.command(  # ty:ignore[call-non-callable]
+@cappa.command(  # ty:ignore[not-callable]
     name="diff",
     help="See the diff you would get after fixing comments.",
     description=cleandoc(
@@ -311,8 +311,8 @@ class CommandDiff(_ServiceOptions):
         if self.highlight:
             process = subprocess.Popen(self.highlight, shell=True, text=True, stdin=subprocess.PIPE)  # noqa: S602
             for line in lines:
-                process.stdin.write(line)  # ty:ignore[unresolved-attribute]
-            process.stdin.close()  # ty:ignore[unresolved-attribute]
+                process.stdin.write(line)  # ty:ignore[missing-union-attribute]
+            process.stdin.close()  # ty:ignore[missing-union-attribute]
             process.wait()
             return int(process.returncode)
         for line in lines:
@@ -320,7 +320,7 @@ class CommandDiff(_ServiceOptions):
         return 0
 
 
-@cappa.command(  # ty:ignore[call-non-callable]
+@cappa.command(  # ty:ignore[not-callable]
     name="fix",
     help="Fix Yore comments and the associated code lines.",
     description=cleandoc(
@@ -425,7 +425,7 @@ class CommandFix(_ServiceOptions):
         return 0
 
 
-@cappa.command(  # ty:ignore[call-non-callable]
+@cappa.command(  # ty:ignore[not-callable]
     name=_NAME,
     help="Manage legacy code in your code base with YORE comments.",
     description=cleandoc(
@@ -628,7 +628,7 @@ def main(
     help_formatter = cappa.HelpFormatter(default_format="Default: {default}.")
 
     try:
-        return cappa.invoke(  # ty:ignore[call-non-callable]
+        return cappa.invoke(  # ty:ignore[not-callable]
             CommandMain,
             argv=args,
             output=output,
