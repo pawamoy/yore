@@ -579,6 +579,8 @@ class CommandMain:
             short="-c",
             long=True,
             action=_select_config,
+            # The action already loaded the Config. Without a parser, Cappa 0.29 calls Config(config).
+            parse=lambda config: config,
             propagate=True,
             show_default="`config/yore.toml`, `yore.toml`, or `pyproject.toml`",
         ),

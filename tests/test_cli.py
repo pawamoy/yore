@@ -22,7 +22,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from yore import main
+from cappa.base import parse
+
+from yore import Config, main
 from yore._internal import cli, debug
 
 if TYPE_CHECKING:
@@ -137,6 +139,19 @@ def test_explicit_pyproject_config(
 
     assert main(["-c", str(config_file), "check"]) == 0
     assert received == [{"gitlab": "https://gitlab.example"}]
+
+
+def test_config_after_subcommand(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep the loaded Config and use its values as subcommand defaults."""
+    monkeypatch.setattr(cli.CommandMain, "_CONFIG", None)
+    config_file = tmp_path / "custom.toml"
+    config_file.write_text('forgejo.url = "https://forgejo.example"\n', encoding="utf8")
+
+    command = parse(cli.CommandMain, argv=["check", "--config", str(config_file)])
+
+    # The subcommand can receive the right URL even if the parser converts the Config to a string.
+    assert command.config == Config(forgejo_url="https://forgejo.example")
+    assert command.subcommand.forgejo_url == "https://forgejo.example"
 
 
 def test_show_version(capsys: pytest.CaptureFixture) -> None:
