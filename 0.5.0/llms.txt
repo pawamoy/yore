@@ -1,0 +1,11 @@
+# yore
+
+> Manage legacy code with comments.
+
+## Usage
+
+- [Overview](<https://pawamoy.github.io/yore/0.5.0/index.md>)
+
+## API
+
+- [API reference](<https://pawamoy.github.io/yore/0.5.0/reference/api/index.md>)
