@@ -6,6 +6,33 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 <!-- insertion marker -->
+## [0.5.0](https://github.com/pawamoy/yore/releases/tag/0.5.0) - 2026-12-21
+
+<small>[Compare with 0.4.7](https://github.com/pawamoy/yore/compare/0.4.7...0.5.0)</small>
+
+### Build
+
+- Drop support for Python 3.10 ([5818c9e](https://github.com/pawamoy/yore/commit/5818c9ecb68291fc82dab54a407944e7715d9b31) by Timothée Mazzucotelli).
+
+### Features
+
+- Make text replacement scopes optional ([7f9f7ab](https://github.com/pawamoy/yore/commit/7f9f7abf320fce0125427ff194a5d23eacceefd2) by Timothée Mazzucotelli).
+- Support open-ended line ranges ([9314490](https://github.com/pawamoy/yore/commit/9314490503c38f5c6a4a5673fe8cdf6178e8208f) by Timothée Mazzucotelli).
+- Support Forgejo issues and pull requests ([6a43b07](https://github.com/pawamoy/yore/commit/6a43b072b0f092f9793a65ee79ef3d2c41e18995) by Timothée Mazzucotelli).
+- Support GitLab issues and merge requests ([114ca99](https://github.com/pawamoy/yore/commit/114ca99e0c3135929103651f6622c9170575acab) by Timothée Mazzucotelli).
+- Support Radicle issues and patches ([c92a7d7](https://github.com/pawamoy/yore/commit/c92a7d79d0ce86bef1d87af4e36438ee2499152f) by Timothée Mazzucotelli).
+- Support GitHub issues and pull requests ([c352c7c](https://github.com/pawamoy/yore/commit/c352c7c88be38ffa33933be4fa9f835805d90a22) by Timothée Mazzucotelli).
+- Support Rust lifecycle triggers ([2bb00d9](https://github.com/pawamoy/yore/commit/2bb00d9a7421ee148558f5f793dcc349bcfc9fd7) by Timothée Mazzucotelli).
+
+### Bug Fixes
+
+- Preserve loaded config when parsing CLI arguments ([da3bfc5](https://github.com/pawamoy/yore/commit/da3bfc562e23796410689b0290b3f724a3f75a2d) by Timothée Mazzucotelli).
+
+### Code Refactoring
+
+- Prepare configurable work-item service adapters ([a7a6491](https://github.com/pawamoy/yore/commit/a7a649197f54e6aba752c84df93e0a61cc15a3d2) by Timothée Mazzucotelli).
+- Prepare extensible trigger and lifecycle providers ([3b4b05b](https://github.com/pawamoy/yore/commit/3b4b05b64e13a272b1340e056aa71ee4ea79d12e) by Timothée Mazzucotelli).
+
 ## [0.4.7](https://github.com/pawamoy/yore/releases/tag/0.4.7) - 2026-01-13
 
 <small>[Compare with 0.4.6](https://github.com/pawamoy/yore/compare/0.4.6...0.4.7)</small>
